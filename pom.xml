@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.banking</groupId>
+    <artifactId>banking-system</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>banking-system</name>
+    <description>Digital Banking System - Multi-Module Workspace</description>
+
+    <modules>
+        <module>account-service</module>
+        <module>api-gateway</module>
+        <module>transaction-service</module>
+        <module>payment-service</module>
+        <module>fraud-detection-service</module>
+        <module>notification-service</module>
+        <module>ledger-service</module>
+    </modules>
+</project>

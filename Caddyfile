@@ -1,0 +1,3 @@
+151-245-191-223.sslip.io {
+    reverse_proxy frontend:80
+}

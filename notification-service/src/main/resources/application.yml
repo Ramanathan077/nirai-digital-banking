@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: notification-service
+  jmx:
+    enabled: false
+  mvc:
+    servlet:
+      load-on-startup: 1
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    listener:
+      concurrency: 1
+    consumer:
+      group-id: notification-service-group
+      auto-offset-reset: earliest
+      fetch-max-wait: 250ms
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: java.util.HashMap
+        max.partition.fetch.bytes: 131072
+        fetch.max.bytes: 524288
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        buffer.memory: 2097152
+
+server:
+  port: 8085
+  compression:
+    enabled: true
+  tomcat:
+    threads:
+      max: 16
+      min-spare: 1
+    accept-count: 30
+
+notification:
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:no-reply@niraibanking.local}
+    fallback-recipient: ${MAIL_FALLBACK_RECIPIENT:}
+
+account:
+  service:
+    url: ${ACCOUNT_SERVICE_URL:http://localhost:8081}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

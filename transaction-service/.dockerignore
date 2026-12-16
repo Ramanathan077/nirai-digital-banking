@@ -1,0 +1,10 @@
+src
+*.log
+target/classes
+target/test-classes
+target/maven-status
+target/maven-archiver
+target/generated-sources
+target/generated-test-sources
+target/surefire-reports
+target/*.jar.original
